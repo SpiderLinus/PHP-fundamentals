@@ -1,4 +1,5 @@
 <?php
+    /* Först klasserna User, Student (ärver User), Course (helt självständig) och Employee (ärver User) */
     class User {
         protected $name;
         protected $address;
@@ -34,9 +35,36 @@
         }
     }
 
-    $user = new User('Jane Doe', 'Home 12', 'Yesterday');
-    $user->set_name('Beatrice Annadotter');
-    echo $user->get_name() . ' ' . $user->get_address() . ' ' . $user->get_birthDate();
+    class Student extends User {
+        private Course $course; // här får Students en egenskap till klassen Course
+
+        public function __construct($name, $address, $birthDate, Course $course) {
+            parent::__construct($name, $address, $birthDate);
+            $this->course = $course;
+        }
+
+        public function get_course() {
+            return $this->course;
+        }
+    }
+
+    class Course {
+        private $name;
+        private $points;
+
+        public function __construct($name, $points) {
+            $this->name = $name;
+            $this->points = $points;
+        }
+
+        public function get_name() {
+            return $this->name;
+        }
+
+        public function get_points() {
+            return $this->points;
+        }
+    }
 
     class Employee extends User {
         protected $company;
@@ -55,6 +83,14 @@
             return $this->salary;
         }
     }
+
+    /* Nu skapar vi objekt, och använder dem */
+
+    $course = new Course('Webbserverprogrammering', 100);
+    $student = new Student('Jane Doe', 'Home 12', 'Yesterday', $course);
+
+    $student->set_name('Beatrice Annadotter');
+    echo $student->get_name() . ' ' . $student->get_address() . ' ' . $student->get_birthDate() . ' ' . $student->get_course()->get_name();
 
     $employee = new Employee('Indiana Jones', 'Street 3', 'Tomorrov', 'Big Company', 999999);
 
