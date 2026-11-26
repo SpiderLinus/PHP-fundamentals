@@ -76,10 +76,10 @@
         protected $company;
         protected $salary;
 
-        function __construct($name, $address, $birthDate, $comapny, $salary)
+        function __construct($name, $address, $birthDate, $company, $salary)
         {
             parent::__construct($name, $address, $birthDate);
-            $this->company = $comapny;
+            $this->company = $company;
             $this->salary = $salary;
         }
         function get_company() {
@@ -91,7 +91,7 @@
     }
 
     class Studyplan {
-        private Course $course;
+        private Course $course; // här är det bättre med en array, med plats för flera kurser
         private $name;
 
         public function __construct(Course $course, $name) {
@@ -107,14 +107,14 @@
     /* Nu skapar vi, använder och visar objekt */
 
     $course = new Course('Webbserverprogrammering', 100);
-    $student = new Student('Jane Doe', 'Home 12', 'Yesterday', $course);
-    $employee = new Employee('Indiana Jones', 'Street 3', 'Tomorrov', 'Big Company', 450000);
+    $student = new Student('Jane Doe', 'Homeway 12', 'Yesterday', $course);
+    $employee = new Employee('Indiana Jones', 'Gonestreet 3', 'Tomorrov', 'Big Company', 450000);
 
     $student->set_name('Beatrice Annadotter');
     echo "<table style='width:500px'><tr><th>" . 
-        $student->get_name() . "</th><th>" .                $employee->get_name() . "</th></tr><tr><td>" . 
-        $student->get_address() . "</td><td>" .             $employee->get_company() . "</td></tr><tr><td>" .
-        $student->get_birthDate() . "</td><td>" .           $employee->get_salary() . "</td></tr><tr><td>" .
-        $student->get_course()->get_name() .                "</td><td> ... </td></tr><tr><td>" .   
-        $student->get_studyPlan()->get_nameOfStudyPlan() .  "</td><td> ... </td></tr>";
+        $student->get_name() .                              "</th><th>" . $employee->get_name() . "</th></tr><tr><td>" . 
+        $student->get_address() .                           "</td><td>" . $employee->get_address() . "</td></tr><tr><td>" .
+        $student->get_birthDate() .                         "</td><td>" . $employee->get_birthDate() . "</td></tr><tr><td>" .
+        $student->get_course()->get_name() .                "</td><td>" . $employee->get_company() . "</td></tr><tr><td>" .   
+        $student->get_studyPlan()->get_nameOfStudyPlan() .  "</td><td>" . $employee->get_salary() . "</td></tr>";
 ?>
