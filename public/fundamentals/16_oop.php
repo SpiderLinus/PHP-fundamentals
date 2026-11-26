@@ -37,14 +37,20 @@
 
     class Student extends User {
         private Course $course; // här får Students en egenskap till klassen Course
+        private Studyplan $studyplan;
 
         public function __construct($name, $address, $birthDate, Course $course) {
             parent::__construct($name, $address, $birthDate);
             $this->course = $course;
+            $this->studyplan = new Studyplan($course, $name="Studieplan för examen");
         }
 
         public function get_course() {
             return $this->course;
+        }
+
+        public function get_studyPlan() {
+            return $this->studyplan;
         }
     }
 
@@ -84,15 +90,31 @@
         }
     }
 
-    /* Nu skapar vi objekt, och använder dem */
+    class Studyplan {
+        private Course $course;
+        private $name;
+
+        public function __construct(Course $course, $name) {
+            $this->course = $course;
+            $this->name = $name;
+        }
+
+        function get_nameOfStudyPlan() {
+            return $this->name;
+        }
+    }
+
+    /* Nu skapar vi, använder och visar objekt */
 
     $course = new Course('Webbserverprogrammering', 100);
     $student = new Student('Jane Doe', 'Home 12', 'Yesterday', $course);
+    $employee = new Employee('Indiana Jones', 'Street 3', 'Tomorrov', 'Big Company', 450000);
 
     $student->set_name('Beatrice Annadotter');
-    echo $student->get_name() . ' ' . $student->get_address() . ' ' . $student->get_birthDate() . ' ' . $student->get_course()->get_name();
-
-    $employee = new Employee('Indiana Jones', 'Street 3', 'Tomorrov', 'Big Company', 999999);
-
-    echo '<br><br>' . $employee->get_name() . ' ' . $employee->get_company() . ' ' . $employee->get_salary();
+    echo "<table style='width:500px'><tr><th>" . 
+        $student->get_name() . "</th><th>" .                $employee->get_name() . "</th></tr><tr><td>" . 
+        $student->get_address() . "</td><td>" .             $employee->get_company() . "</td></tr><tr><td>" .
+        $student->get_birthDate() . "</td><td>" .           $employee->get_salary() . "</td></tr><tr><td>" .
+        $student->get_course()->get_name() .                "</td><td> ... </td></tr><tr><td>" .   
+        $student->get_studyPlan()->get_nameOfStudyPlan() .  "</td><td> ... </td></tr>";
 ?>
