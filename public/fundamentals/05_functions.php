@@ -1,8 +1,9 @@
 <?php
+    
     function aGoodName($phoneNo, $street){
         $age = 7777;
         $number = 12;
-        $ses = $age * number;
+        $res = $age * $number;
         echo 'Hello, några variabler: ' . ($age + $phoneNo) . '<br>' . $street . ' Och resultatet: ' . $res;
     }
 
@@ -21,5 +22,12 @@
     //arrow functions använder "fn" i php
     $sum = fn($phone) => $phone * pi();
     echo '<br>' . $sum($phone);
+
+    echo '<br>';
+    $i = 1;
+    while($i <= 10) {    
+        echo $i . ' ';
+        $i++;
+    }
 
 ?>

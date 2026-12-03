@@ -52,6 +52,10 @@
         public function get_studyPlan() {
             return $this->studyplan;
         }
+
+        public function the_Course(Course $course) {
+            $this->course = $course;
+        }
     }
 
     class Course {

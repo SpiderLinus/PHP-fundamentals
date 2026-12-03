@@ -8,7 +8,7 @@ if (isset($_POST['submit'])) {
 
     if($username == 'Jane' && $password == 'Doe'){
         $_SESSION['username'] = $username;
-        header('Location: /learn/anotherfolder/loginpage.php');
+        header('Location: /PHP_Fundamentals/public/fundamentals/media/index.php');
     }
     else {
         echo 'Användarnamnet matchade inte lösenordet.<br><br>';
